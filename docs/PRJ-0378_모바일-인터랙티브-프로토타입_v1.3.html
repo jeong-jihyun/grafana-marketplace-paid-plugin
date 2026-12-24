@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F1F0FA">
+<title>SIGNALBOARD · Mobile Console Prototype v1.3</title>
+<style>
+:root{--ink:#20243A;--midnight:#292E4A;--mist:#F1F0FA;--lav:#A79BFF;--coral:#FFB58A;--critical:#D94B55;--warning:#B97824;--info:#496F9E;--surface:#fff;--bg:#F7F6FC;--muted:#77788D;--line:#E7E5F0;--shadow:0 12px 34px rgba(41,46,74,.08);font-family:Inter,Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#E8E7F0;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.shell{max-width:460px;min-height:100dvh;margin:auto;background:var(--bg);position:relative;padding-bottom:92px;box-shadow:0 12px 50px rgba(30,30,55,.12);overflow:hidden}
+header{height:72px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,246,252,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(231,229,240,.7)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.5px}.mark{width:34px;height:34px;border-radius:11px;background:var(--midnight);display:grid;place-items:center;position:relative}.mark:before,.mark:after{content:"";position:absolute;background:var(--lav);border-radius:3px}.mark:before{width:7px;height:17px;left:9px;bottom:8px}.mark:after{width:7px;height:23px;right:9px;bottom:8px;background:var(--coral)}
+.icon{border:1px solid var(--line);background:#fff;border-radius:13px;width:42px;height:42px;display:grid;place-items:center;color:var(--midnight);font-size:18px}.content{padding:20px}.view{display:none;animation:enter .2s ease}.view.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:800}.headline{font-size:26px;line-height:1.25;letter-spacing:-1.1px;margin:7px 0 6px;font-weight:850}.sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.mt{margin-top:22px}.section-title{font-size:16px;font-weight:800;letter-spacing:-.3px;margin:24px 0 12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);margin-bottom:12px}.hero{background:var(--midnight);color:#fff;border-radius:24px;padding:21px;position:relative;overflow:hidden;margin-top:18px}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-75px;top:-90px;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 46px rgba(255,255,255,.025)}.hero>*{position:relative;z-index:1}.hero .tag{color:#D9D5F6}.hero h2{font-size:23px;line-height:1.3;margin:10px 0 7px;letter-spacing:-.7px}.hero strong{color:var(--coral)}.hero p{font-size:13px;color:#D9D8E8;line-height:1.6;margin:0}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.lav{background:#F0EDFF;color:#6656B8}.warn{background:#FFF1DF;color:#9C641B}.danger{background:#FCE9EC;color:#B83F4B}.blue{background:#EAF0FA;color:#496F9E}.neutral{background:#F0F0F5;color:#66677B}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.metric{padding:14px 11px;border-radius:17px;background:#fff;border:1px solid var(--line)}.metric b{display:block;font-size:24px;letter-spacing:-1px}.metric span{font-size:11px;color:var(--muted);font-weight:650}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0;padding-bottom:0}.task:first-child{padding-top:2px}.task-icon{width:38px;height:38px;border-radius:13px;background:var(--mist);display:grid;place-items:center;color:#6557B8;font-size:17px;flex:none}.task-main{flex:1}.task-main b{font-size:14px;display:block;margin:1px 0 4px}.task-main small{font-size:12px;color:var(--muted);line-height:1.5}
+.action{border:0;background:var(--lav);color:var(--midnight);font-weight:850;border-radius:13px;padding:12px 15px;min-height:44px}.action.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.action.full{width:100%;margin-top:12px}
+.link{border:0;background:none;color:#675AB6;font-weight:800;padding:8px 0}
+.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.listrow b{font-size:14px}.listrow small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.progress{height:8px;border-radius:99px;background:#ECEAF4;overflow:hidden;margin:13px 0 8px}.progress i{display:block;height:100%;width:40%;background:var(--lav);border-radius:99px;transition:width .2s}
+.checkrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.checkrow:last-child{border:0}.checkrow input{appearance:none;width:21px;height:21px;border:1.5px solid #C9C6D8;border-radius:7px;flex:none;display:grid;place-items:center}.checkrow input:checked{background:var(--lav);border-color:var(--lav)}.checkrow input:checked:after{content:"✓";font-size:14px;font-weight:900;color:var(--midnight)}.checkrow span{flex:1}.checkrow.done span{text-decoration:line-through;color:#89899A}
+.search{width:100%;height:48px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 15px;outline:none;margin:16px 0 10px}.search:focus{border-color:var(--lav);box-shadow:0 0 0 3px #A79BFF26}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.filter{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;font-size:12px;font-weight:750;white-space:nowrap}.filter.active{background:var(--midnight);color:#fff;border-color:var(--midnight)}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px;text-align:left;width:100%;display:block}.ticket b{font-size:14px;display:block;margin:9px 0 5px}.ticket small{color:var(--muted);font-size:12px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);height:78px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:8;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{border:0;background:none;color:#89899A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:750}.bottom button em{font-style:normal;font-size:19px;line-height:1}.bottom button.active{color:#6557B8}
+.toast{position:fixed;z-index:20;left:50%;bottom:94px;transform:translate(-50%,14px);opacity:0;pointer-events:none;background:var(--midnight);color:#fff;padding:12px 16px;border-radius:13px;font-size:12px;font-weight:700;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.scrim{display:none;position:fixed;inset:0;background:#17182B66;z-index:15;align-items:flex-end;justify-content:center}.scrim.open{display:flex}.sheet{width:min(100%,460px);background:#fff;border-radius:24px 24px 0 0;padding:23px 20px calc(24px + env(safe-area-inset-bottom));max-height:75dvh;overflow:auto;animation:rise .2s ease}@keyframes rise{from{transform:translateY(30px)}to{transform:none}}.handle{height:4px;width:38px;border-radius:9px;background:#DAD8E5;margin:0 auto 20px}.sheet h3{font-size:19px;margin:8px 0}.sheet p{font-size:13px;color:var(--muted);line-height:1.6}.note{font-size:11px;color:var(--muted);line-height:1.6;margin:18px 2px 0}
+@media(min-width:700px){body{padding:28px 0}.shell{border-radius:30px;min-height:850px;overflow:hidden}.bottom{bottom:28px;border-radius:0 0 30px 30px}.scrim{align-items:center}.sheet{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><span class="mark"></span><span>SIGNALBOARD</span></div><button class="icon" aria-label="알림 보기" onclick="toast('새 알림이 없습니다 · 데모')">♧</button></header>
+<main class="content">
+<section class="view active" id="home">
+<div class="eyebrow">PARTNER WORKSPACE · DEMO</div><h1 class="headline">좋은 아침이에요.<br>운영 현황을 확인해요.</h1><p class="sub">오늘 확인이 필요한 항목을 한곳에 모았어요.</p>
+<div class="hero"><div class="row between"><span class="eyebrow tag">SIGNALBOARD OVERVIEW</span><span class="pill lav">검토 중</span></div><h2>데이터의 흐름을<br><strong>더 명확하게.</strong></h2><p>Grafana 시계열 패널의 이상 후보와<br>판단 근거를 한눈에 확인합니다.</p><button class="action" style="margin-top:16px" onclick="show('plugin')">제품 살펴보기 →</button></div>
+<div class="metrics"><div class="metric"><b>02</b><span>검토 항목</span></div><div class="metric"><b>04</b><span>릴리스 체크</span></div><div class="metric"><b>03</b><span>문의 예시</span></div></div>
+<div class="section-title">먼저 확인할 작업</div><div class="card">
+<div class="task"><div class="task-icon">◈</div><div class="task-main"><b>호환성 기준 확인</b><small>지원 Grafana 버전과 시험 범위를 확정해야 해요.</small></div><button class="link" onclick="show('plugin')">보기</button></div>
+<div class="task"><div class="task-icon">✓</div><div class="task-main"><b>릴리스 준비 항목</b><small>서명·빌드·검증 증빙을 점검해요.</small></div><button class="link" onclick="show('release')">보기</button></div>
+<div class="task"><div class="task-icon">✉</div><div class="task-main"><b>지원 문의 확인</b><small>데모 문의 3건이 등록되어 있어요.</small></div><button class="link" onclick="show('support')">보기</button></div>
+</div><div class="section-title">최근 활동</div><div class="card"><div class="listrow"><div><b>제품 범위 문서 업데이트</b><small>설계 문서 · 데모 기록</small></div><span class="pill blue">정보</span></div><div class="listrow"><div><b>릴리스 체크리스트 구성</b><small>검토 항목 · 데모 기록</small></div><span class="pill neutral">진행 전</span></div></div>
+</section>
+<section class="view" id="plugin">
+<div class="eyebrow">PRODUCT</div><h1 class="headline">플러그인</h1><p class="sub">제품의 목적과 현재 설계 범위를 확인합니다.</p>
+<div class="card mt"><div class="row between"><span class="pill lav">설계 기준안</span><span class="eyebrow">PRJ-0378</span></div><h2 style="font-size:23px;margin:14px 0 5px">SIGNALBOARD</h2><p class="sub">Grafana 시계열 이상 징후 분석 패널</p><div class="progress"><i style="width:28%"></i></div><div class="row between"><small class="sub">제품 설계 단계</small><b style="font-size:12px">28%</b></div></div>
+<div class="section-title">핵심 기능</div><div class="card"><div class="task"><div class="task-icon">⌁</div><div class="task-main"><b>시계열 후보 구간 표시</b><small>설정된 기준을 벗어난 구간을 시각화합니다.</small></div></div><div class="task"><div class="task-icon">◎</div><div class="task-main"><b>판단 근거 요약</b><small>관측값·기준값·편차·시간 범위를 함께 보여줍니다.</small></div></div><div class="task"><div class="task-icon">▤</div><div class="task-main"><b>Grafana DataFrame 입력</b><small>패널에 전달된 데이터 범위 안에서 처리합니다.</small></div></div></div>
+<div class="section-title">제품 경계</div><div class="card"><div class="listrow"><div><b>포함</b><small>Panel Plugin, 필드 검증, 후보 표시, 테마 대응</small></div><span class="pill lav">MVP</span></div><div class="listrow"><div><b>제외</b><small>외부 LLM 전송, 자동 원인 진단, 자동 조치</small></div><span class="pill neutral">제외</span></div><div class="listrow"><div><b>별도 검토</b><small>파트너 운영 콘솔, 계정·조직·지원 시스템</small></div><span class="pill warn">미확정</span></div></div>
+<button class="action full" onclick="toast('호환성 검토는 실제 시험 전 단계입니다.')">호환성 상태 확인</button>
+</section>
+<section class="view" id="release">
+<div class="eyebrow">RELEASE READINESS</div><h1 class="headline">릴리스 준비</h1><p class="sub">체크리스트는 브라우저 안에서만 동작하는 데모입니다.</p>
+<div class="card mt"><div class="row between"><div><div class="eyebrow">CANDIDATE</div><h2 style="font-size:24px;margin:5px 0">v0.1.0</h2></div><span class="pill warn">검토 전</span></div><div class="row between"><b id="progressText">0 / 6 완료</b><small class="sub" id="progressPct">0%</small></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></div>
+<div class="section-title">출시 전 확인 항목</div><div class="card" id="checks">
+<label class="checkrow"><input type="checkbox"><span>Grafana 지원 버전 확인</span><span class="pill neutral">호환성</span></label>
+<label class="checkrow"><input type="checkbox"><span>플러그인 빌드 재현성 확인</span><span class="pill neutral">빌드</span></label>
+<label class="checkrow"><input type="checkbox"><span>분석 로직 단위 테스트</span><span class="pill neutral">테스트</span></label>
+<label class="checkrow"><input type="checkbox"><span>서명·게시 요구사항 확인</span><span class="pill neutral">정책</span></label>
+<label class="checkrow"><input type="checkbox"><span>보안·개인정보 경계 검토</span><span class="pill neutral">보안</span></label>
+<label class="checkrow"><input type="checkbox"><span>문서·지원 안내 검토</span><span class="pill neutral">문서</span></label>
+</div><button class="action full" onclick="toast('체크 상태는 데모 화면에만 반영됩니다.')">체크 상태 저장</button>
+</section>
+<section class="view" id="support">
+<div class="eyebrow">SUPPORT INBOX · DEMO</div><h1 class="headline">지원 문의</h1><p class="sub">문의 목록의 검색과 필터 동작을 확인해 보세요.</p>
+<input id="query" class="search" type="search" placeholder="문의 제목 또는 유형 검색" aria-label="문의 검색">
+<div class="filters"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="open">열림</button><button class="filter" data-filter="review">검토 중</button><button class="filter" data-filter="closed">종료</button></div>
+<div id="tickets">
+<button class="ticket" data-status="open" data-search="패널 데이터 필드 선택 사용법"><div class="row between"><span class="pill danger">열림</span><small>문의 예시 · #D-103</small></div><b>패널 데이터 필드 선택 방법</b><small>사용 방법 · 일반</small></button>
+<button class="ticket" data-status="review" data-search="기준 데이터 없음 메시지 의미"><div class="row between"><span class="pill warn">검토 중</span><small>문의 예시 · #D-102</small></div><b>‘기준 데이터 없음’ 메시지 의미</b><small>기능 문의 · 일반</small></button>
+<button class="ticket" data-status="closed" data-search="Grafana 테마 색상 표시"><div class="row between"><span class="pill neutral">종료</span><small>문의 예시 · #D-101</small></div><b>Grafana 테마 색상 표시 방식</b><small>디자인 문의 · 낮음</small></button>
+</div><p class="note">실제 고객 문의나 티켓 시스템과 연결되어 있지 않습니다.</p>
+</section>
+<section class="view" id="settings">
+<div class="eyebrow">PREFERENCES</div><h1 class="headline">설정</h1><p class="sub">운영 콘솔 설정 화면의 구조를 확인합니다.</p>
+<div class="card mt"><div class="row"><div class="task-icon" style="width:48px;height:48px;font-size:20px">S</div><div><b>Demo Workspace</b><small class="sub" style="display:block;margin-top:4px">파트너 운영 · 샘플 환경</small></div></div></div>
+<div class="section-title">알림 환경</div><div class="card"><label class="checkrow"><span>릴리스 검토 알림</span><input type="checkbox" checked></label><label class="checkrow"><span>지원 문의 알림</span><input type="checkbox" checked></label><label class="checkrow"><span>제품 공지 알림</span><input type="checkbox"></label></div>
+<div class="section-title">프로토타입 정보</div><div class="card"><div class="listrow"><b>버전</b><span class="sub">v1.3 · 2026.12</span></div><div class="listrow"><b>데이터</b><span class="pill warn">모두 예시</span></div><div class="listrow"><b>연동</b><span class="pill neutral">없음</span></div></div>
+<button class="action secondary full" onclick="toast('데모 환경입니다. 실제 계정 기능은 제공하지 않습니다.')">안내 확인</button>
+</section>
+<p class="note">본 화면은 PRJ-0378 파트너 운영 콘솔의 반응형 UX 참고 시안입니다. Grafana 플러그인 자체의 모바일 앱이 아니며, 화면의 버전·상태·문의·진행률은 모두 가상 데이터입니다.</p>
+</main>
+<nav class="bottom" aria-label="주요 메뉴"><button class="active" data-view="home"><em>⌂</em>홈</button><button data-view="plugin"><em>▦</em>플러그인</button><button data-view="release"><em>✓</em>릴리스</button><button data-view="support"><em>✉</em>지원</button></nav>
+</div>
+<div class="scrim" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="handle"></div><div class="row between"><span class="pill blue">데모 문의 상세</span><button class="icon" onclick="closeSheet()" aria-label="닫기">×</button></div><h3 id="sheetTitle">문의 제목</h3><p id="sheetBody">문의 설명</p><button class="action full" onclick="closeSheet()">확인</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const views=[...document.querySelectorAll('.view')],tabs=[...document.querySelectorAll('.bottom button')];
+function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='settings')document.querySelector('.bottom').querySelectorAll('button').forEach(t=>t.classList.remove('active'))}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+const checks=[...document.querySelectorAll('#checks input')];function updateProgress(){const n=checks.filter(c=>c.checked).length,p=Math.round(n/checks.length*100);document.getElementById('progressText').textContent=n+' / '+checks.length+' 완료';document.getElementById('progressPct').textContent=p+'%';document.getElementById('progressBar').style.width=p+'%';checks.forEach(c=>c.closest('.checkrow').classList.toggle('done',c.checked))}checks.forEach(c=>c.addEventListener('change',updateProgress));
+let filter='all';const query=document.getElementById('query');function filterTickets(){const q=query.value.trim().toLowerCase();document.querySelectorAll('.ticket').forEach(t=>{const okStatus=filter==='all'||t.dataset.status===filter;const okText=(t.dataset.search+' '+t.innerText).toLowerCase().includes(q);t.style.display=okStatus&&okText?'block':'none'})}query.addEventListener('input',filterTickets);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));filterTickets()}));
+document.querySelectorAll('.ticket').forEach(t=>t.addEventListener('click',()=>{document.getElementById('sheetTitle').textContent=t.querySelector('b').textContent;document.getElementById('sheetBody').textContent=t.dataset.search+'에 관한 데모 문의입니다. 실제 티켓 시스템이나 고객 데이터와 연결되어 있지 않습니다.';document.getElementById('sheet').classList.add('open')}));
+function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+</script></body></html>
