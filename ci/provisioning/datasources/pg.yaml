@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: 예시 DB
+    uid: pg
+    type: grafana-postgresql-datasource
+    url: db:5432
+    user: reader
+    jsonData: { database: demo, sslmode: disable }
+    # 시험할 때만 잠깐 뜨는 예시 DB의 값이며 실제 비밀번호가 아니다
+    secureJsonData: { password: demo-only }

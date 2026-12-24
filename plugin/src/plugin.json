@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "SIGNALBOARD",
+  "id": "jeongjihyun-signalboard-panel",
+  "info": {
+    "keywords": ["panel", "anomaly", "baseline", "time series"],
+    "description": "Shows when and how far a time series went above your own baseline.",
+    "author": { "name": "Jeong Jihyun" },
+    "logos": { "small": "img/logo.svg", "large": "img/logo.svg" },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": { "grafanaDependency": ">=13.2.0", "plugins": [] }
+}

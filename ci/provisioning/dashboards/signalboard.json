@@ -1,0 +1,161 @@
+{
+ "uid": "signalboard",
+ "title": "주문 시스템 관제",
+ "timezone": "Asia/Seoul",
+ "schemaVersion": 41,
+ "time": {
+  "from": "2026-12-24T00:00:00.000Z",
+  "to": "2026-12-24T06:30:00.000Z"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "주문 처리 시간",
+   "type": "jeongjihyun-signalboard-panel",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 13
+   },
+   "options": {
+    "language": "ko"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "pg"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT measured_at AS time, latency_ms, baseline_ms FROM order_latency WHERE $__timeFilter(measured_at) ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "기준값 항목이 없는 데이터",
+   "type": "jeongjihyun-signalboard-panel",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 8,
+    "h": 10
+   },
+   "options": {
+    "language": "ko"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "pg"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT measured_at AS time, latency_ms FROM order_latency WHERE $__timeFilter(measured_at) ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "숫자 하나로 정한 기준",
+   "type": "jeongjihyun-signalboard-panel",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "pg"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 13,
+    "w": 8,
+    "h": 10
+   },
+   "options": {
+    "language": "ko",
+    "threshold": 310
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "pg"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT measured_at AS time, latency_ms FROM order_latency WHERE $__timeFilter(measured_at) ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "데이터 없음",
+   "type": "jeongjihyun-signalboard-panel",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "pg"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 13,
+    "w": 8,
+    "h": 10
+   },
+   "options": {
+    "language": "ko"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "pg"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT measured_at AS time, latency_ms FROM order_latency WHERE $__timeFilter(measured_at) ORDER BY 1 LIMIT 0"
+    }
+   ]
+  }
+ ]
+}
