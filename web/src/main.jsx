@@ -23,6 +23,22 @@ function Seg({ label, value, items, onChange }) {
   );
 }
 
+const SHOTS = [
+  ['pc', 'PC 대시보드', '맨 위가 예시 DB에서 받은 주문 처리 시간입니다. 아래 셋은 기준값이 없을 때, 기준을 숫자로 정했을 때, 데이터가 없을 때입니다.'],
+  ['edit', '패널 편집 화면', 'Grafana가 원래 제공하는 편집 화면이고, 오른쪽 칸에서 항목과 기준을 정합니다.'],
+  ['phone', '폰', '같은 대시보드를 폰 크기로 열었습니다.'],
+];
+
+function Shot({ id, title, text }) {
+  const [ok, setOk] = useState(true);
+  return ok ? (
+    <figure className={id}>
+      <figcaption><b>{title}</b> {text}</figcaption>
+      <a href={`/grafana/${id}.png`}><img src={`/grafana/${id}.png`} alt={`실제 Grafana ${title}`} loading="lazy" onError={() => setOk(false)} /></a>
+    </figure>
+  ) : null;
+}
+
 function App() {
   const [id, setId] = useState('ok');
   const [text, setText] = useState(SAMPLES[0].text);
@@ -75,6 +91,11 @@ function App() {
           <label htmlFor="csv">직접 고치거나 엑셀 표를 붙여 넣어도 됩니다. 첫 줄은 항목 이름입니다.</label>
           <textarea id="csv" spellCheck="false" rows="10" value={text} onChange={(e) => { setText(e.target.value); setId(''); }} />
           <p className="soft">붙여 넣은 데이터는 이 화면에서만 쓰고 어디로도 보내지 않습니다.</p>
+        </section>
+        <section className="real">
+          <h2>실제 Grafana에 설치한 모습</h2>
+          <p className="soft">무료판 Grafana와 예시 DB를 띄워 자동으로 찍은 사진입니다. 누르면 크게 보입니다.</p>
+          <div className="shots">{SHOTS.map(([k, a, b]) => <Shot key={k} id={k} title={a} text={b} />)}</div>
         </section>
         <p className="goal"><a href="/prototype.html">완성 목표 화면(승인용 시안) 보기</a></p>
       </main>

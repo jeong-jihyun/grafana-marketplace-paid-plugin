@@ -16,8 +16,19 @@ const six = [0, 1, 2, 3, 4, 5];
 describe('receive', () => {
   it('시간, 측정값, 기준값을 알아서 고른다', () => {
     const r = receive([frame({ time: at(six), baseline_ms: [9, 9, 9, 9, 9, 9], latency_ms: [1, 2, 3, 4, 5, 6] })]);
-    expect(r).toMatchObject({ status: 'ready', count: 6, value: 'latency_ms', baseline: 'baseline_ms', baselineFrom: 'field' });
+    expect(r).toMatchObject({
+      status: 'ready',
+      count: 6,
+      value: 'latency_ms',
+      baseline: 'baseline_ms',
+      baselineFrom: 'field',
+    });
     expect(r.points[2]).toEqual({ t: T + 600000, v: 3, b: 9 });
+  });
+  it('단위와 소수점 설정을 그대로 넘긴다', () => {
+    const f = frame({ time: at(six), v: six });
+    f.fields[1].config = { unit: 'ms', decimals: 2 };
+    expect(receive([f])).toMatchObject({ unit: 'ms', decimals: 2 });
   });
   it('기준값이 없으면 만들지 않는다', () => {
     const r = receive([frame({ time: at(six), v: six })]);

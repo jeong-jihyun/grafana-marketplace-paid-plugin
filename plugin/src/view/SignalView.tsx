@@ -172,12 +172,31 @@ function Chart({ data, width, height, lang, formatTime, formatValue }: ViewProps
           </g>
         ))}
         {m.xs.map((x, i) => (
-          <text key={i} x={m.X(x)} y={height - 6} textAnchor={m.X(x) - m.L < 20 ? 'start' : width - m.X(x) < 30 ? 'end' : 'middle'}>
+          <text
+            key={i}
+            x={m.X(x)}
+            y={height - 6}
+            textAnchor={m.X(x) - m.L < 20 ? 'start' : width - m.X(x) < 30 ? 'end' : 'middle'}
+          >
             {formatTime(x)}
           </text>
         ))}
-        <path d={m.baseline} fill="none" stroke="var(--sgb-baseline)" strokeWidth={2} strokeDasharray="6 4" data-testid="baseline" />
-        <path d={m.observed} fill="none" stroke="var(--sgb-observed)" strokeWidth={2} strokeLinejoin="round" data-testid="observed" />
+        <path
+          d={m.baseline}
+          fill="none"
+          stroke="var(--sgb-baseline)"
+          strokeWidth={2}
+          strokeDasharray="6 4"
+          data-testid="baseline"
+        />
+        <path
+          d={m.observed}
+          fill="none"
+          stroke="var(--sgb-observed)"
+          strokeWidth={2}
+          strokeLinejoin="round"
+          data-testid="observed"
+        />
         {p && (
           <g>
             <line x1={m.X(p.t)} x2={m.X(p.t)} y1={m.T} y2={height - m.B} stroke="var(--sgb-muted)" />
@@ -221,7 +240,12 @@ export function SignalView(props: ViewProps) {
   if (data.status !== 'ready') {
     const [title, help] = loading && data.status === 'no-data' ? [t.loading, ''] : t[data.status];
     return (
-      <div className="sgb" style={{ ...style, minHeight: height ? undefined : 180 }} data-testid="signalboard" data-status={data.status}>
+      <div
+        className="sgb"
+        style={{ ...style, minHeight: height ? undefined : 180 }}
+        data-testid="signalboard"
+        data-status={data.status}
+      >
         <style>{CSS}</style>
         <div className="sgb-msg" role="status">
           <b>{title}</b>
@@ -247,7 +271,11 @@ export function SignalView(props: ViewProps) {
   // 낮은 패널에서는 그래프 자리를 먼저 지킨다
   const short = height !== undefined && height < 260;
   const chartHeight =
-    height === undefined ? (wide ? 320 : 240) : Math.max(90, height - (short ? 84 : 150) - (short ? 0 : notes.length * 22) - (wide ? 0 : 26));
+    height === undefined
+      ? wide
+        ? 320
+        : 240
+      : Math.max(90, height - (short ? 84 : 150) - (short ? 0 : notes.length * 22) - (wide ? 0 : 26));
 
   return (
     <div className="sgb" style={style} data-testid="signalboard" data-status="ready" data-count={data.count}>
@@ -274,7 +302,10 @@ export function SignalView(props: ViewProps) {
           </button>
         ))}
       </div>
-      <div className="sgb-body" style={height === undefined && tab === 'table' ? { height: chartHeight + 24 } : undefined}>
+      <div
+        className="sgb-body"
+        style={height === undefined && tab === 'table' ? { height: chartHeight + 24 } : undefined}
+      >
         {tab === 'chart' ? (
           <>
             <div className="sgb-key">
@@ -327,11 +358,12 @@ export function SignalView(props: ViewProps) {
           </div>
         )}
       </div>
-      {!short && notes.map((n) => (
-        <p className="sgb-note" key={String(n)}>
-          {n}
-        </p>
-      ))}
+      {!short &&
+        notes.map((n) => (
+          <p className="sgb-note" key={String(n)}>
+            {n}
+          </p>
+        ))}
     </div>
   );
 }

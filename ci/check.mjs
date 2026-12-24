@@ -4,7 +4,8 @@ import { mkdirSync } from 'node:fs';
 const { chromium } = createRequire(new URL('../plugin/package.json', import.meta.url))('@playwright/test');
 
 const BASE = 'http://localhost:3000';
-mkdirSync('shots', { recursive: true });
+const OUT = process.argv[2] ?? 'shots';
+mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const fail = [];
 const check = (name, got, want) => {
@@ -32,10 +33,11 @@ for (const [name, width, height, theme] of [['pc', 1440, 1000, 'dark'], ['fold',
   await page.waitForFunction(() => document.querySelector('[data-testid=signalboard]')?.dataset.status === 'ready', null, { timeout: 60000 });
   check(`${name} 받은 개수`, await first.getAttribute('data-count'), '79');
   check(`${name} 내용`, String(/09:00~15:30.*720 ms.*14:15/s.test(await first.innerText())), 'true');
+  console.log('INFO 글자:', (await first.locator('.sgb-num').innerText()).replace(/\s+/g, ' '));
   const over = await first.evaluate((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1);
   check(`${name} 잘림`, String(over), 'false');
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: `shots/${name}.png` });
+  await page.screenshot({ path: `${OUT}/${name}.png` });
   if (name === 'pc') {
     const all = page.getByTestId('signalboard');
     check('패널 수', String(await all.count()), '4');
@@ -46,7 +48,7 @@ for (const [name, width, height, theme] of [['pc', 1440, 1000, 'dark'], ['fold',
     await page.goto(`${BASE}/d/signalboard?editPanel=1&theme=dark`);
     await page.getByTestId('signalboard').first().waitFor({ timeout: 60000 });
     await page.waitForTimeout(3000);
-    await page.screenshot({ path: 'shots/edit.png' });
+    await page.screenshot({ path: `${OUT}/edit.png` });
   }
   check(`${name} 화면 오류`, errors.join(' / '), '');
   console.log(`INFO ${name} 외부 접속:`, [...outside].join(', ') || '없음');

@@ -33,6 +33,7 @@ export interface Received {
   /** 받은 데이터를 어떻게 다듬었는지 */
   fixed: { sorted: boolean; duplicated: number; empty: number; noTime: number };
   unit?: string;
+  decimals?: number;
 }
 
 /** Grafana DataFrame에서 이 계산에 필요한 부분만 */
@@ -69,7 +70,9 @@ export function receive(series: FrameLike[], o: ReceiveOptions = {}, nameOf: Nam
   const cols = frames.flatMap((fr) => {
     const time = timeOf(fr);
     return time
-      ? fr.fields.filter((f) => f.type === 'number').map((f) => ({ time, f, name: nameOf(f, fr), timeName: nameOf(time, fr) }))
+      ? fr.fields
+          .filter((f) => f.type === 'number')
+          .map((f) => ({ time, f, name: nameOf(f, fr), timeName: nameOf(time, fr) }))
       : [];
   });
   const main = o.valueField
@@ -124,5 +127,6 @@ export function receive(series: FrameLike[], o: ReceiveOptions = {}, nameOf: Nam
     baseline: base?.name,
     baselineFrom,
     unit: main.f.config?.unit,
+    decimals: main.f.config?.decimals ?? undefined,
   };
 }

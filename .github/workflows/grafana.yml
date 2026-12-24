@@ -5,7 +5,7 @@ on:
     paths: ['plugin/**', 'ci/**', '.github/workflows/grafana.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: grafana, cancel-in-progress: true }
 jobs:
   test:
@@ -22,9 +22,14 @@ jobs:
       - run: npx playwright install --with-deps chromium && sudo apt-get install -y fonts-noto-cjk
         working-directory: plugin
       - run: docker compose -f ci/compose.yaml up -d && timeout 120 sh -c 'until curl -sf localhost:3000/api/health; do sleep 2; done'
-      - run: node ci/check.mjs
+      - run: node ci/check.mjs web/public/grafana
       - if: failure()
         run: docker compose -f ci/compose.yaml logs --tail 80
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots, retention-days: 14 }
+      # 통과했을 때만 사진을 저장소에 넣어 Vercel 페이지에서 볼 수 있게 한다
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/grafana
+          git diff --cached --quiet && exit 0
+          git commit -m "실제 Grafana 화면 사진 갱신"
+          git pull --rebase origin main && git push origin HEAD:main

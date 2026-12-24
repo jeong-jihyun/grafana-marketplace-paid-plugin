@@ -1,5 +1,13 @@
 import React, { useCallback, useMemo } from 'react';
-import { dateTimeFormat, getFieldDisplayName, getValueFormat, formattedValueToString, LoadingState, type DataFrame, type PanelProps } from '@grafana/data';
+import {
+  dateTimeFormat,
+  getFieldDisplayName,
+  getValueFormat,
+  formattedValueToString,
+  LoadingState,
+  type DataFrame,
+  type PanelProps,
+} from '@grafana/data';
 import { useTheme2 } from '@grafana/ui';
 import { receive } from '../core/receive';
 import type { PanelOptions } from '../types';
@@ -11,16 +19,23 @@ export function SignalPanel({ data, options, width, height, timeZone }: PanelPro
     () => receive(data.series, options, (field, frame) => getFieldDisplayName(field, frame as DataFrame, data.series)),
     [data.series, options]
   );
-  const { points, unit } = received;
+  const { points, unit, decimals } = received;
   const longRange = points.length > 1 && points[points.length - 1].t - points[0].t > 24 * 3600 * 1000;
   const formatTime = useCallback(
     (t: number) => dateTimeFormat(t, { timeZone, format: longRange ? 'MM-DD HH:mm' : 'HH:mm' }),
     [timeZone, longRange]
   );
-  const formatValue = useCallback((v: number) => formattedValueToString(getValueFormat(unit)(v)), [unit]);
+  const formatValue = useCallback(
+    (v: number) => formattedValueToString(getValueFormat(unit)(v, decimals)),
+    [unit, decimals]
+  );
   const c = theme.colors;
   const lang =
-    options.language === 'ko' || options.language === 'en' ? options.language : navigator.language.startsWith('ko') ? 'ko' : 'en';
+    options.language === 'ko' || options.language === 'en'
+      ? options.language
+      : navigator.language.startsWith('ko')
+        ? 'ko'
+        : 'en';
 
   return (
     <SignalView
